@@ -1,120 +1,277 @@
-/* =========================================================
-   LUMORA - JAVASCRIPT
-   Handles responsive navigation and basic interactions
-   ========================================================= */
+// =========================================================
+// LUMORA - WEEK 3 ACCESSIBLE JAVASCRIPT
+// =========================================================
 
 
-/* ================= MOBILE NAVIGATION ================= */
+// ================= MOBILE NAVIGATION =================
 
-// Get the menu button and navigation menu
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
+const navItems = document.querySelectorAll(".nav-link");
 
 
-// Open and close the mobile navigation
-menuToggle.addEventListener("click", function () {
+// Open mobile menu
+function openMenu() {
+    navLinks.classList.add("active");
 
-    // Toggle the active class
-    navLinks.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close navigation menu");
 
-    // Check whether menu is open
-    const isOpen = navLinks.classList.contains("active");
+    document.body.classList.add("menu-open");
 
-    // Update accessibility information
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen
-            ? "Close navigation menu"
-            : "Open navigation menu"
-    );
-
-});
+    // Move keyboard focus to the first navigation link
+    if (window.innerWidth <= 768 && navItems.length > 0) {
+        navItems[0].focus();
+    }
+}
 
 
+// Close mobile menu
+function closeMenu(returnFocus = false) {
+    navLinks.classList.remove("active");
 
-/* ================= CLOSE MENU AFTER CLICK ================= */
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
 
-// Select all navigation links
-const navItems = document.querySelectorAll(".nav-links a");
+    document.body.classList.remove("menu-open");
 
-
-// Close menu when a navigation item is selected
-navItems.forEach(function (item) {
-
-    item.addEventListener("click", function () {
-
-        navLinks.classList.remove("active");
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        menuToggle.setAttribute(
-            "aria-label",
-            "Open navigation menu"
-        );
-
-    });
-
-});
+    // Return focus to menu button
+    if (returnFocus) {
+        menuToggle.focus();
+    }
+}
 
 
+// Toggle menu
+menuToggle.addEventListener("click", () => {
 
-/* ================= RESET MENU ON RESIZE ================= */
+    const isOpen =
+        menuToggle.getAttribute("aria-expanded") === "true";
 
-// Prevent the mobile menu from remaining open
-// when switching back to desktop view.
-
-window.addEventListener("resize", function () {
-
-    if (window.innerWidth > 768) {
-
-        navLinks.classList.remove("active");
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
+    if (isOpen) {
+        closeMenu();
+    } else {
+        openMenu();
     }
 
 });
 
 
+// Close menu after clicking a navigation link
+navItems.forEach((link) => {
 
-/* ================= ACTIVE NAVIGATION ================= */
+    link.addEventListener("click", () => {
 
-// Highlight the navigation section currently being viewed.
+        if (window.innerWidth <= 768) {
+            closeMenu();
+        }
+
+    });
+
+});
+
+
+// Close menu using Escape key
+document.addEventListener("keydown", (event) => {
+
+    if (
+        event.key === "Escape" &&
+        menuToggle.getAttribute("aria-expanded") === "true"
+    ) {
+        closeMenu(true);
+    }
+
+});
+
+
+// Close mobile menu when window becomes desktop size
+window.addEventListener("resize", () => {
+
+    if (window.innerWidth > 768) {
+        closeMenu();
+    }
+
+});
+
+
+// ================= ACTIVE NAVIGATION =================
 
 const sections = document.querySelectorAll("main section[id]");
 
-window.addEventListener("scroll", function () {
+function updateActiveNavigation() {
 
-    let currentSection = "";
+    let currentSection = "home";
 
-    sections.forEach(function (section) {
+    sections.forEach((section) => {
 
-        const sectionTop = section.offsetTop - 120;
+        const sectionTop = section.offsetTop - 160;
+        const sectionBottom =
+            sectionTop + section.offsetHeight;
 
-        if (window.scrollY >= sectionTop) {
-            currentSection = section.getAttribute("id");
+        if (
+            window.scrollY >= sectionTop &&
+            window.scrollY < sectionBottom
+        ) {
+            currentSection = section.id;
         }
 
     });
 
-    navItems.forEach(function (item) {
 
-        item.classList.remove("active-link");
+    navItems.forEach((link) => {
 
-        const target = item.getAttribute("href");
+        const target =
+            link.getAttribute("href").substring(1);
 
-        if (target === "#" + currentSection) {
-            item.classList.add("active-link");
+        if (target === currentSection) {
+
+            link.classList.add("active-link");
+            link.setAttribute("aria-current", "page");
+
+        } else {
+
+            link.classList.remove("active-link");
+            link.removeAttribute("aria-current");
+
         }
 
     });
+
+}
+
+
+// Update navigation while scrolling
+window.addEventListener("scroll", updateActiveNavigation);
+
+
+// Update navigation when page loads
+updateActiveNavigation();
+
+
+// ================= FAQ ACCORDION =================
+
+const faqQuestions =
+    document.querySelectorAll(".faq-question");
+
+
+// Open / close FAQ
+faqQuestions.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+        const isExpanded =
+            button.getAttribute("aria-expanded") === "true";
+
+        const panelId =
+            button.getAttribute("aria-controls");
+
+        const panel =
+            document.getElementById(panelId);
+
+
+        // Close all other FAQ items
+        faqQuestions.forEach((otherButton) => {
+
+            if (otherButton !== button) {
+
+                otherButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                const otherPanelId =
+                    otherButton.getAttribute("aria-controls");
+
+                const otherPanel =
+                    document.getElementById(otherPanelId);
+
+                if (otherPanel) {
+                    otherPanel.hidden = true;
+                }
+
+            }
+
+        });
+
+
+        // Toggle selected FAQ
+        button.setAttribute(
+            "aria-expanded",
+            String(!isExpanded)
+        );
+
+        panel.hidden = isExpanded;
+
+    });
+
+});
+
+
+// ================= FAQ KEYBOARD NAVIGATION =================
+
+faqQuestions.forEach((button, index) => {
+
+    button.addEventListener("keydown", (event) => {
+
+        let newIndex;
+
+
+        // Move to next FAQ
+        if (event.key === "ArrowDown") {
+
+            event.preventDefault();
+
+            newIndex =
+                (index + 1) % faqQuestions.length;
+
+            faqQuestions[newIndex].focus();
+
+        }
+
+
+        // Move to previous FAQ
+        else if (event.key === "ArrowUp") {
+
+            event.preventDefault();
+
+            newIndex =
+                (index - 1 + faqQuestions.length) %
+                faqQuestions.length;
+
+            faqQuestions[newIndex].focus();
+
+        }
+
+
+        // Move to first FAQ
+        else if (event.key === "Home") {
+
+            event.preventDefault();
+
+            faqQuestions[0].focus();
+
+        }
+
+
+        // Move to last FAQ
+        else if (event.key === "End") {
+
+            event.preventDefault();
+
+            faqQuestions[faqQuestions.length - 1].focus();
+
+        }
+
+    });
+
+});
+
+
+// ================= GENERAL KEYBOARD SUPPORT =================
+
+// Prevent accidental focus issues when page is loaded
+window.addEventListener("load", () => {
+
+    updateActiveNavigation();
 
 });

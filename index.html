@@ -1,78 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-
-    <!-- Makes the website responsive on all devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description"
-        content="Lumora - Discover beautiful destinations and unforgettable travel experiences.">
+    <meta
+        name="description"
+        content="LUMORA — discover meaningful journeys, beautiful destinations, and mindful travel experiences."
+    >
 
-    <title>Lumora | Discover Beyond</title>
+    <title>LUMORA | Travel Beyond Places</title>
 
-    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-        rel="stylesheet">
+        rel="stylesheet"
+    >
 
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <!-- Skip link for keyboard users -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
     <!-- ================= HEADER ================= -->
 
-    <header class="header">
+    <header class="site-header">
 
-        <nav class="navbar container">
+        <nav class="navbar" aria-label="Primary navigation">
 
-            <!-- Logo -->
-            <a href="#home" class="logo">
-                LUMORA<span>.</span>
+            <a href="#home" class="logo" aria-label="LUMORA Home">
+                LUMORA
             </a>
 
-            <!-- Navigation Links -->
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="navLinks"
+            >
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </button>
+
             <ul class="nav-links" id="navLinks">
 
                 <li>
-                    <a href="#home">Home</a>
+                    <a
+                        href="#home"
+                        class="nav-link active-link"
+                        aria-current="page"
+                    >
+                        Home
+                    </a>
                 </li>
 
                 <li>
-                    <a href="#destinations">Destinations</a>
+                    <a href="#destinations" class="nav-link">
+                        Destinations
+                    </a>
                 </li>
 
                 <li>
-                    <a href="#experiences">Experiences</a>
+                    <a href="#experiences" class="nav-link">
+                        Experiences
+                    </a>
                 </li>
 
                 <li>
-                    <a href="#about">About</a>
+                    <a href="#about" class="nav-link">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#contact" class="nav-cta">
+                        Start Exploring
+                    </a>
                 </li>
 
             </ul>
-
-            <!-- Header Button -->
-            <a href="#contact" class="nav-button">
-                Start Exploring
-            </a>
-
-            <!-- Mobile Menu -->
-            <button class="menu-toggle"
-                id="menuToggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false">
-
-                <span></span>
-                <span></span>
-                <span></span>
-
-            </button>
 
         </nav>
 
@@ -81,193 +97,238 @@
 
     <!-- ================= MAIN ================= -->
 
-    <main>
+    <main id="main-content">
 
-        <!-- ================= HERO SECTION ================= -->
+        <!-- ================= HERO ================= -->
 
-        <section class="hero" id="home">
+        <section
+            class="hero"
+            id="home"
+            aria-labelledby="hero-title"
+        >
 
             <div class="hero-overlay"></div>
 
-            <div class="hero-container container">
+            <div class="hero-content">
 
-                <div class="hero-content">
+                <p class="eyebrow">
+                    TRAVEL WITH INTENTION
+                </p>
 
-                    <p class="eyebrow">
-                        ✦ TRAVEL BEYOND ORDINARY
-                    </p>
+                <h1 id="hero-title">
+                    Go somewhere
+                    <span>worth remembering.</span>
+                </h1>
 
-                    <h1>
-                        Discover the
-                        <em>world</em>
-                        differently.
-                    </h1>
+                <p class="hero-text">
+                    Discover places that slow you down, experiences
+                    that stay with you, and journeys that mean more.
+                </p>
 
-                    <p class="hero-description">
-                        Explore breathtaking destinations, meaningful
-                        experiences and unforgettable journeys designed
-                        for curious minds.
-                    </p>
+                <div class="hero-actions">
 
-                    <div class="hero-buttons">
+                    <a href="#destinations" class="btn btn-primary">
+                        Explore Destinations
+                        <span aria-hidden="true">→</span>
+                    </a>
 
-                        <a href="#destinations" class="primary-button">
-                            Explore Destinations
-                            <span>→</span>
-                        </a>
-
-                        <a href="#experiences" class="text-button">
-                            View Experiences
-                        </a>
-
-                    </div>
-
-                </div>
-
-                <!-- Hero Side Card -->
-
-                <div class="hero-card">
-
-                    <div class="hero-card-image">
-                        <span class="image-badge">
-                            FEATURED JOURNEY
-                        </span>
-                    </div>
-
-                    <div class="hero-card-content">
-
-                        <div>
-                            <p>Amalfi Coast</p>
-                            <span>Italy · 7 Days</span>
-                        </div>
-
-                        <strong>
-                            ₹89,999
-                        </strong>
-
-                    </div>
+                    <a href="#experiences" class="btn btn-secondary">
+                        View Experiences
+                    </a>
 
                 </div>
 
             </div>
 
-            <!-- Scroll Indicator -->
+            <!-- Featured destination -->
 
-            <div class="scroll-indicator">
-                <span></span>
-                Scroll to explore
-            </div>
+            <article class="featured-card">
+
+                <div
+                    class="featured-image"
+                    role="img"
+                    aria-label="Beautiful coastal landscape of Amalfi Coast"
+                ></div>
+
+                <div class="featured-content">
+
+                    <p class="card-label">
+                        FEATURED ESCAPE
+                    </p>
+
+                    <h2>
+                        Amalfi Coast
+                    </h2>
+
+                    <p>
+                        Cliffside villages, blue horizons and
+                        slow Mediterranean mornings.
+                    </p>
+
+                    <a
+                        href="#destinations"
+                        class="text-link"
+                        aria-label="Discover Amalfi Coast destination"
+                    >
+                        Discover
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+            </article>
 
         </section>
 
 
         <!-- ================= DESTINATIONS ================= -->
 
-        <section class="destinations section" id="destinations">
+        <section
+            class="destinations section"
+            id="destinations"
+            aria-labelledby="destinations-title"
+        >
 
-            <div class="container">
+            <div class="section-heading">
 
-                <div class="section-heading">
+                <div>
 
-                    <div>
+                    <p class="eyebrow">
+                        PLACES TO GO
+                    </p>
 
-                        <p class="section-label">
-                            EXPLORE THE WORLD
+                    <h2 id="destinations-title">
+                        Find your next
+                        <span>escape.</span>
+                    </h2>
+
+                </div>
+
+                <p>
+                    From tropical beaches to quiet mountain villages,
+                    choose a destination that matches your mood.
+                </p>
+
+            </div>
+
+
+            <div class="destination-grid">
+
+                <!-- Bali -->
+
+                <article class="destination-card large-card">
+
+                    <div
+                        class="destination-image bali"
+                        role="img"
+                        aria-label="Tropical Bali landscape"
+                    ></div>
+
+                    <div class="destination-content">
+
+                        <span class="destination-number">
+                            01
+                        </span>
+
+                        <h3>
+                            Bali
+                        </h3>
+
+                        <p>
+                            Tropical calm, vibrant culture and
+                            peaceful island escapes.
                         </p>
 
-                        <h2>
-                            Places worth
-                            <em>remembering.</em>
-                        </h2>
+                        <a
+                            href="#contact"
+                            class="text-link"
+                            aria-label="Explore Bali"
+                        >
+                            Explore Bali
+                            <span aria-hidden="true">↗</span>
+                        </a>
 
                     </div>
 
-                    <p class="section-description">
-                        From peaceful coastlines to vibrant cities,
-                        discover destinations that turn ordinary trips
-                        into extraordinary stories.
-                    </p>
-
-                </div>
+                </article>
 
 
-                <div class="destination-grid">
+                <!-- Swiss Alps -->
 
-                    <!-- Destination 1 -->
+                <article class="destination-card">
 
-                    <article class="destination-card large-card">
+                    <div
+                        class="destination-image alps"
+                        role="img"
+                        aria-label="Snow-covered Swiss Alps mountains"
+                    ></div>
 
-                        <div class="destination-image image-bali">
+                    <div class="destination-content">
 
-                            <span class="location-tag">
-                                INDONESIA
-                            </span>
+                        <span class="destination-number">
+                            02
+                        </span>
 
-                            <div class="destination-info">
+                        <h3>
+                            Swiss Alps
+                        </h3>
 
-                                <h3>Bali</h3>
+                        <p>
+                            Fresh mountain air, dramatic peaks
+                            and peaceful trails.
+                        </p>
 
-                                <p>
-                                    Temples · Beaches · Culture
-                                </p>
+                        <a
+                            href="#contact"
+                            class="text-link"
+                            aria-label="Explore Swiss Alps"
+                        >
+                            Explore Alps
+                            <span aria-hidden="true">↗</span>
+                        </a>
 
-                            </div>
+                    </div>
 
-                        </div>
-
-                    </article>
-
-
-                    <!-- Destination 2 -->
-
-                    <article class="destination-card">
-
-                        <div class="destination-image image-switzerland">
-
-                            <span class="location-tag">
-                                SWITZERLAND
-                            </span>
-
-                            <div class="destination-info">
-
-                                <h3>Alps</h3>
-
-                                <p>
-                                    Mountains · Adventure
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                    </article>
+                </article>
 
 
-                    <!-- Destination 3 -->
+                <!-- Kyoto -->
 
-                    <article class="destination-card">
+                <article class="destination-card">
 
-                        <div class="destination-image image-japan">
+                    <div
+                        class="destination-image kyoto"
+                        role="img"
+                        aria-label="Traditional Kyoto street with Japanese architecture"
+                    ></div>
 
-                            <span class="location-tag">
-                                JAPAN
-                            </span>
+                    <div class="destination-content">
 
-                            <div class="destination-info">
+                        <span class="destination-number">
+                            03
+                        </span>
 
-                                <h3>Kyoto</h3>
+                        <h3>
+                            Kyoto
+                        </h3>
 
-                                <p>
-                                    Tradition · Serenity
-                                </p>
+                        <p>
+                            Ancient streets, peaceful gardens
+                            and timeless traditions.
+                        </p>
 
-                            </div>
+                        <a
+                            href="#contact"
+                            class="text-link"
+                            aria-label="Explore Kyoto"
+                        >
+                            Explore Kyoto
+                            <span aria-hidden="true">↗</span>
+                        </a>
 
-                        </div>
+                    </div>
 
-                    </article>
-
-                </div>
+                </article>
 
             </div>
 
@@ -276,28 +337,31 @@
 
         <!-- ================= STATS ================= -->
 
-        <section class="stats-section">
+        <section
+            class="stats-section"
+            aria-label="LUMORA travel statistics"
+        >
 
-            <div class="container stats-grid">
+            <div class="stats-grid">
 
                 <div class="stat-item">
-                    <strong>42+</strong>
-                    <span>Destinations</span>
+                    <strong>40+</strong>
+                    <span>Curated destinations</span>
                 </div>
 
                 <div class="stat-item">
-                    <strong>8K+</strong>
-                    <span>Happy Travelers</span>
+                    <strong>12k+</strong>
+                    <span>Happy explorers</span>
                 </div>
 
                 <div class="stat-item">
-                    <strong>96%</strong>
-                    <span>Positive Reviews</span>
+                    <strong>4.9/5</strong>
+                    <span>Traveler rating</span>
                 </div>
 
                 <div class="stat-item">
-                    <strong>12</strong>
-                    <span>Years of Experience</span>
+                    <strong>24/7</strong>
+                    <span>Travel inspiration</span>
                 </div>
 
             </div>
@@ -307,98 +371,125 @@
 
         <!-- ================= EXPERIENCES ================= -->
 
-        <section class="experiences section" id="experiences">
+        <section
+            class="experiences section"
+            id="experiences"
+            aria-labelledby="experiences-title"
+        >
 
-            <div class="container">
+            <div class="section-heading">
 
-                <div class="section-heading centered">
+                <div>
 
-                    <p class="section-label">
+                    <p class="eyebrow">
                         TRAVEL YOUR WAY
                     </p>
 
-                    <h2>
+                    <h2 id="experiences-title">
                         More than a
-                        <em>destination.</em>
+                        <span>destination.</span>
                     </h2>
 
-                    <p class="section-description">
-                        Choose experiences that match the way you
-                        want to see the world.
+                </div>
+
+                <p>
+                    Choose an experience that makes your journey
+                    feel personal and memorable.
+                </p>
+
+            </div>
+
+
+            <div class="experience-grid">
+
+                <article class="experience-card">
+
+                    <div class="experience-icon" aria-hidden="true">
+                        ◌
+                    </div>
+
+                    <span class="experience-number">
+                        01
+                    </span>
+
+                    <h3>
+                        Slow Travel
+                    </h3>
+
+                    <p>
+                        Take your time. Discover local culture,
+                        hidden corners and meaningful moments.
                     </p>
 
-                </div>
+                    <a
+                        href="#contact"
+                        aria-label="Learn more about Slow Travel"
+                    >
+                        Learn more
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </article>
 
 
-                <div class="experience-grid">
+                <article class="experience-card featured-experience">
 
-                    <!-- Experience 1 -->
+                    <div class="experience-icon" aria-hidden="true">
+                        ◇
+                    </div>
 
-                    <article class="experience-card">
+                    <span class="experience-number">
+                        02
+                    </span>
 
-                        <div class="experience-icon">
-                            ◒
-                        </div>
+                    <h3>
+                        Adventure
+                    </h3>
 
-                        <h3>Slow Travel</h3>
+                    <p>
+                        Step outside your comfort zone with
+                        unforgettable outdoor experiences.
+                    </p>
 
-                        <p>
-                            Take your time, connect with local culture
-                            and experience places beyond the tourist path.
-                        </p>
+                    <a
+                        href="#contact"
+                        aria-label="Learn more about Adventure Travel"
+                    >
+                        Learn more
+                        <span aria-hidden="true">→</span>
+                    </a>
 
-                        <a href="#contact">
-                            Discover more →
-                        </a>
-
-                    </article>
-
-
-                    <!-- Experience 2 -->
-
-                    <article class="experience-card featured-experience">
-
-                        <div class="experience-icon">
-                            ◇
-                        </div>
-
-                        <h3>Adventure</h3>
-
-                        <p>
-                            Chase new horizons with hiking, exploration
-                            and experiences that take you outside your
-                            comfort zone.
-                        </p>
-
-                        <a href="#contact">
-                            Discover more →
-                        </a>
-
-                    </article>
+                </article>
 
 
-                    <!-- Experience 3 -->
+                <article class="experience-card">
 
-                    <article class="experience-card">
+                    <div class="experience-icon" aria-hidden="true">
+                        ○
+                    </div>
 
-                        <div class="experience-icon">
-                            ○
-                        </div>
+                    <span class="experience-number">
+                        03
+                    </span>
 
-                        <h3>Wellness</h3>
+                    <h3>
+                        Wellness
+                    </h3>
 
-                        <p>
-                            Find quiet moments through nature, peaceful
-                            retreats and journeys designed to refresh you.
-                        </p>
+                    <p>
+                        Reconnect with yourself through nature,
+                        calm spaces and mindful experiences.
+                    </p>
 
-                        <a href="#contact">
-                            Discover more →
-                        </a>
+                    <a
+                        href="#contact"
+                        aria-label="Learn more about Wellness Travel"
+                    >
+                        Learn more
+                        <span aria-hidden="true">→</span>
+                    </a>
 
-                    </article>
-
-                </div>
+                </article>
 
             </div>
 
@@ -407,58 +498,168 @@
 
         <!-- ================= ABOUT ================= -->
 
-        <section class="about section" id="about">
+        <section
+            class="about section"
+            id="about"
+            aria-labelledby="about-title"
+        >
 
-            <div class="container about-container">
+            <div class="about-image" role="img" aria-label="Traveler looking at a peaceful natural landscape">
+            </div>
 
-                <div class="about-visual">
+            <div class="about-content">
 
-                    <div class="about-main-card">
+                <p class="eyebrow">
+                    THE LUMORA PHILOSOPHY
+                </p>
 
-                        <span class="about-number">
-                            01
-                        </span>
+                <h2 id="about-title">
+                    Travel less like a
+                    tourist.
+                    <span>Live more like a local.</span>
+                </h2>
 
-                        <div class="about-circle"></div>
+                <p>
+                    We believe the best journeys are not measured
+                    by how many places you visit, but by how deeply
+                    you experience them.
+                </p>
 
+                <p>
+                    LUMORA focuses on thoughtful destinations,
+                    meaningful experiences and responsible ways
+                    to explore the world.
+                </p>
+
+                <a href="#contact" class="btn btn-primary">
+                    Discover LUMORA
+                    <span aria-hidden="true">→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FAQ ================= -->
+
+        <section
+            class="faq section"
+            aria-labelledby="faq-title"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        NEED TO KNOW
+                    </p>
+
+                    <h2 id="faq-title">
+                        Frequently asked
+                        <span>questions.</span>
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="faq-container">
+
+                <div class="faq-item">
+
+                    <h3>
+                        <button
+                            class="faq-question"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-1"
+                            id="faq-button-1"
+                        >
+                            What is LUMORA?
+                            <span aria-hidden="true">+</span>
+                        </button>
+                    </h3>
+
+                    <div
+                        id="faq-panel-1"
+                        class="faq-answer"
+                        role="region"
+                        aria-labelledby="faq-button-1"
+                        hidden
+                    >
                         <p>
-                            Travel is not just about
-                            <strong>where you go.</strong>
+                            LUMORA is a travel inspiration platform
+                            designed to help people discover meaningful
+                            destinations and experiences.
                         </p>
-
                     </div>
 
                 </div>
 
 
-                <div class="about-content">
+                <div class="faq-item">
 
-                    <p class="section-label">
-                        OUR PHILOSOPHY
-                    </p>
+                    <h3>
+                        <button
+                            class="faq-question"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-2"
+                            id="faq-button-2"
+                        >
+                            Can I plan my own trip?
+                            <span aria-hidden="true">+</span>
+                        </button>
+                    </h3>
 
-                    <h2>
-                        Travel should
-                        <em>change</em>
-                        the way you see things.
-                    </h2>
+                    <div
+                        id="faq-panel-2"
+                        class="faq-answer"
+                        role="region"
+                        aria-labelledby="faq-button-2"
+                        hidden
+                    >
+                        <p>
+                            Yes. LUMORA provides destination and
+                            experience inspiration so you can create
+                            a journey that suits your interests.
+                        </p>
+                    </div>
 
-                    <p>
-                        At Lumora, we believe the best journeys are the
-                        ones that stay with you long after you return home.
-                        Our goal is to help travelers discover places,
-                        cultures and experiences that create lasting memories.
-                    </p>
+                </div>
 
-                    <p>
-                        Whether you are looking for adventure, relaxation
-                        or something completely unexpected, Lumora helps
-                        you find a journey worth taking.
-                    </p>
 
-                    <a href="#contact" class="primary-button">
-                        Our Story →
-                    </a>
+                <div class="faq-item">
+
+                    <h3>
+                        <button
+                            class="faq-question"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-3"
+                            id="faq-button-3"
+                        >
+                            Is LUMORA focused on responsible travel?
+                            <span aria-hidden="true">+</span>
+                        </button>
+                    </h3>
+
+                    <div
+                        id="faq-panel-3"
+                        class="faq-answer"
+                        role="region"
+                        aria-labelledby="faq-button-3"
+                        hidden
+                    >
+                        <p>
+                            Yes. LUMORA encourages thoughtful travel,
+                            local experiences and greater awareness of
+                            the places we visit.
+                        </p>
+                    </div>
 
                 </div>
 
@@ -469,36 +670,36 @@
 
         <!-- ================= CTA ================= -->
 
-        <section class="cta section" id="contact">
+        <section
+            class="cta-section"
+            id="contact"
+            aria-labelledby="cta-title"
+        >
 
-            <div class="container">
+            <div class="cta-content">
 
-                <div class="cta-box">
+                <p class="eyebrow">
+                    YOUR NEXT CHAPTER
+                </p>
 
-                    <div class="cta-content">
+                <h2 id="cta-title">
+                    Somewhere is
+                    <span>waiting for you.</span>
+                </h2>
 
-                        <p class="section-label">
-                            YOUR NEXT CHAPTER
-                        </p>
+                <p>
+                    Start exploring destinations that feel
+                    different from the ordinary.
+                </p>
 
-                        <h2>
-                            Where will you
-                            <em>go next?</em>
-                        </h2>
-
-                        <p>
-                            Your next unforgettable journey could be
-                            closer than you think.
-                        </p>
-
-                    </div>
-
-                    <a href="mailto:hello@lumora.example"
-                        class="cta-button">
-                        Plan My Journey →
-                    </a>
-
-                </div>
+                <a
+                    href="mailto:hello@lumora.example"
+                    class="btn btn-light"
+                    aria-label="Email LUMORA"
+                >
+                    Start Exploring
+                    <span aria-hidden="true">→</span>
+                </a>
 
             </div>
 
@@ -509,62 +710,90 @@
 
     <!-- ================= FOOTER ================= -->
 
-    <footer class="footer">
+    <footer class="site-footer">
 
-        <div class="container footer-top">
+        <div class="footer-main">
 
             <div class="footer-brand">
 
                 <a href="#home" class="logo">
-                    LUMORA<span>.</span>
+                    LUMORA
                 </a>
 
                 <p>
-                    Discover places. Create memories.
+                    Travel beyond places.
+                    Discover what stays with you.
                 </p>
 
             </div>
 
 
-            <div class="footer-links">
+            <div class="footer-column">
 
-                <div>
-                    <h4>Explore</h4>
+                <h2>
+                    Explore
+                </h2>
 
-                    <a href="#destinations">
-                        Destinations
-                    </a>
+                <ul>
 
-                    <a href="#experiences">
-                        Experiences
-                    </a>
-                </div>
+                    <li>
+                        <a href="#destinations">
+                            Destinations
+                        </a>
+                    </li>
 
-                <div>
-                    <h4>Company</h4>
+                    <li>
+                        <a href="#experiences">
+                            Experiences
+                        </a>
+                    </li>
 
-                    <a href="#about">
-                        About
-                    </a>
+                    <li>
+                        <a href="#about">
+                            About
+                        </a>
+                    </li>
 
-                    <a href="#contact">
-                        Contact
-                    </a>
-                </div>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h2>
+                    Contact
+                </h2>
+
+                <ul>
+
+                    <li>
+                        <a href="mailto:hello@lumora.example">
+                            Email us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">
+                            Start exploring
+                        </a>
+                    </li>
+
+                </ul>
 
             </div>
 
         </div>
 
 
-        <div class="container footer-bottom">
+        <div class="footer-bottom">
 
             <p>
-                © 2026 Lumora. All rights reserved.
+                © 2026 LUMORA. All rights reserved.
             </p>
 
             <p>
-                Designed with HTML, CSS & JavaScript.
+                Designed with intention.
             </p>
 
         </div>
@@ -572,9 +801,7 @@
     </footer>
 
 
-    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
-
 </html>
