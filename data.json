@@ -1,0 +1,71 @@
+
+{
+  "destinations": [
+    {
+      "id": 1,
+      "name": "Bali",
+      "country": "Indonesia",
+      "region": "Asia",
+      "rating": 4.8,
+      "price": 850,
+      "category": "Beach",
+      "visitors": 12500,
+      "description": "Tropical beaches, beautiful temples and peaceful landscapes."
+    },
+    {
+      "id": 2,
+      "name": "Swiss Alps",
+      "country": "Switzerland",
+      "region": "Europe",
+      "rating": 4.9,
+      "price": 1450,
+      "category": "Adventure",
+      "visitors": 9800,
+      "description": "Mountain scenery, scenic railways and unforgettable adventures."
+    },
+    {
+      "id": 3,
+      "name": "Kyoto",
+      "country": "Japan",
+      "region": "Asia",
+      "rating": 4.7,
+      "price": 1100,
+      "category": "Culture",
+      "visitors": 8700,
+      "description": "Traditional Japanese culture, gardens and historic temples."
+    },
+    {
+      "id": 4,
+      "name": "Amalfi Coast",
+      "country": "Italy",
+      "region": "Europe",
+      "rating": 4.8,
+      "price": 1300,
+      "category": "Beach",
+      "visitors": 11200,
+      "description": "Colorful coastal villages and beautiful Mediterranean views."
+    },
+    {
+      "id": 5,
+      "name": "Dubai",
+      "country": "UAE",
+      "region": "Middle East",
+      "rating": 4.6,
+      "price": 950,
+      "category": "City",
+      "visitors": 15000,
+      "description": "Modern architecture, luxury shopping and desert experiences."
+    },
+    {
+      "id": 6,
+      "name": "Paris",
+      "country": "France",
+      "region": "Europe",
+      "rating": 4.9,
+      "price": 1200,
+      "category": "Culture",
+      "visitors": 18000,
+      "description": "Art, iconic landmarks, charming streets and rich culture."
+    }
+  ]
+}
