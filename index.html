@@ -180,7 +180,81 @@
 
         </section>
 
+<!-- ================= TRAVEL DASHBOARD ================= -->
 
+<section class="dashboard section-padding" id="dashboard">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="eyebrow">TRAVEL INSIGHTS</span>
+            <h2>Explore Your Next Journey</h2>
+            <p>Discover destinations, compare ratings and find your next adventure.</p>
+        </div>
+
+        <!-- Dashboard Statistics -->
+        <div class="dashboard-stats">
+
+            <article class="stat-card">
+                <h3>Total Destinations</h3>
+                <p id="totalDestinations">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Average Rating</h3>
+                <p id="averageRating">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Total Visitors</h3>
+                <p id="totalVisitors">0</p>
+            </article>
+
+            <article class="stat-card">
+                <h3>Regions</h3>
+                <p id="totalRegions">0</p>
+            </article>
+
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="dashboard-controls">
+
+            <label for="destinationSearch">Search destinations</label>
+            <input
+                type="search"
+                id="destinationSearch"
+                placeholder="Search destination or country..."
+            >
+
+            <label for="regionFilter">Filter by region</label>
+            <select id="regionFilter">
+                <option value="all">All Regions</option>
+            </select>
+
+            <label for="sortDestinations">Sort destinations</label>
+            <select id="sortDestinations">
+                <option value="default">Default</option>
+                <option value="rating">Highest Rating</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+            </select>
+
+        </div>
+
+        <!-- Dynamic Destination Cards -->
+        <div
+            class="destination-grid"
+            id="destinationGrid"
+            aria-live="polite"
+            aria-busy="true"
+        >
+            <p>Loading destinations...</p>
+        </div>
+
+        <p id="dashboardStatus" role="status"></p>
+
+    </div>
+</section>
         <!-- ================= DESTINATIONS ================= -->
 
         <section
